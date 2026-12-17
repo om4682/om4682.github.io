@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AdventureWorks Sales Performance (Power BI) | Osama Mansoor</title>
+<meta name="description" content="A 5-page Power BI report on three years of AdventureWorks bike sales: SQL star schema, 42 DAX measures and verified findings.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23007f7f'/%3E%3Ctext x='16' y='22' font-family='Arial' font-size='15' font-weight='700' fill='white' text-anchor='middle'%3EOM%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="../index.html">Osama Mansoor</a>
+    <nav>
+      <a href="../index.html#projects">Projects</a>
+      <a href="../index.html#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section>
+    <div class="wrap">
+      <a class="back" href="../index.html#projects">← All projects</a>
+      <div><span class="tag">Power BI</span><span class="tag">SQL Server</span><span class="tag">T-SQL views</span><span class="tag">Power Query</span><span class="tag">DAX</span></div>
+      <h1 style="font-size:clamp(28px,5vw,38px);line-height:1.2;margin:8px 0 10px">AdventureWorks Sales Performance</h1>
+      <p class="muted" style="font-size:18px;margin:0">A 5-page Power BI report on three years of bike sales. It answers what drives revenue, margin and growth, and whether the sales team hits its targets.</p>
+
+      <div class="kpis">
+        <div class="kpi"><b>$109.8M</b><span>revenue</span></div>
+        <div class="kpi"><b>31,465</b><span>orders</span></div>
+        <div class="kpi"><b>19,119</b><span>customers</span></div>
+        <div class="kpi"><b>11.4%</b><span>gross margin</span></div>
+        <div class="kpi"><b>+38.2%</b><span>revenue 2024 vs 2023</span></div>
+      </div>
+      <p style="margin-top:18px"><a class="btn" href="../files/adventureworks-sales-performance.pdf">Download the PDF report</a></p>
+    </div>
+  </section>
+
+  <section class="alt">
+    <div class="wrap">
+      <h2>The question</h2>
+      <p>A bike company sells online and through resellers in North America, Europe and the Pacific. Management wants to know:</p>
+      <ul class="plain">
+        <li>How are sales developing, and is the business growing?</li>
+        <li>Which products and customers make the money?</li>
+        <li>Does the sales team reach its quotas?</li>
+      </ul>
+
+      <h2 style="margin-top:34px">The data</h2>
+      <p>Microsoft's AdventureWorks sample database (OLTP): 121,317 order lines, 31,465 orders and 19,119 customers from May 2022 to June 2025, plus product cost history, sales territories and quarterly quotas for 17 sales reps.</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2>What I built</h2>
+      <ol class="steps">
+        <li><b>SQL layer.</b> I loaded the data into SQL Server and wrote 7 views in a <code>rpt</code> schema as a star schema: fact tables <code>FactSales</code> (order-line grain) and <code>FactSalesQuota</code>, and dimensions for product, customer (with ABC classes from window functions), territory, sales person and date.</li>
+        <li><b>Model.</b> I imported the views with Power Query and built a star schema with an active order-date and an inactive ship-date relationship.</li>
+        <li><b>42 DAX measures</b>, including revenue, margin, average order value, prior-year and year-over-year comparisons, new vs returning and repeat customers, a Pareto (cumulative revenue share) and quota attainment.</li>
+        <li><b>Report.</b> 5 pages: executive overview, product performance, customers and channels, sales team and territories, and an interactive product detail page.</li>
+        <li><b>Checks.</b> I reconciled every headline number against SQL queries: revenue, orders, customers, margin and the ABC class counts.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="alt">
+    <div class="wrap">
+      <h2>Key findings</h2>
+      <table>
+        <thead><tr><th>Area</th><th>Finding</th></tr></thead>
+        <tbody>
+          <tr><td>Growth</td><td>Revenue rose <b>38.2%</b> from $31.6M (2023) to $43.7M (2024), the last full year.</td></tr>
+          <tr><td>Products</td><td>Bikes are <b>86%</b> of revenue ($94.7M of $109.8M). Mountain Bikes earn a 16.3% gross margin, Road Bikes 10.0% and Touring Bikes 1.5%.</td></tr>
+          <tr><td>Loss makers</td><td>Jerseys (−12.4%), Caps (−2.3%) and Touring Frames (−0.3%) sell below cost.</td></tr>
+          <tr><td>Channels</td><td>Resellers bring 73% of revenue at a <b>0.6%</b> gross margin. Online brings 27% at <b>41.1%</b>. The average order is $1,061 online and $21,148 for resellers.</td></tr>
+          <tr><td>Customers</td><td>1,606 customers (8%) generate <b>80%</b> of revenue. 39.1% of customers ordered more than once.</td></tr>
+          <tr><td>Sales team</td><td>No rep reached quota. Attainment ranges from 79.9% to 93.6% and is <b>84.1%</b> overall ($80.5M vs $95.7M).</td></tr>
+          <tr><td>Regions</td><td>North America is 72% of revenue. Southwest is the largest territory at $24.2M.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2>Report pages</h2>
+      <figure>
+        <a href="../img/01-executive-overview.webp"><img src="../img/01-executive-overview.webp" width="1600" height="782" alt="Executive overview: revenue, orders, customers, margin and growth" loading="lazy"></a>
+        <figcaption>1. Executive overview</figcaption>
+      </figure>
+      <figure>
+        <a href="../img/02-product-performance.webp"><img src="../img/02-product-performance.webp" width="1600" height="785" alt="Product performance by category and margin" loading="lazy"></a>
+        <figcaption>2. Product performance</figcaption>
+      </figure>
+      <figure>
+        <a href="../img/03-customers-and-channels.webp"><img src="../img/03-customers-and-channels.webp" width="1600" height="784" alt="Customers and channels: ABC classes, repeat customers, online vs reseller" loading="lazy"></a>
+        <figcaption>3. Customers and channels</figcaption>
+      </figure>
+      <figure>
+        <a href="../img/04-sales-team-and-territories.webp"><img src="../img/04-sales-team-and-territories.webp" width="1600" height="784" alt="Sales team quota attainment and territories" loading="lazy"></a>
+        <figcaption>4. Sales team and territories</figcaption>
+      </figure>
+      <figure>
+        <a href="../img/05-product-detail.webp"><img src="../img/05-product-detail.webp" width="1600" height="782" alt="Interactive product detail page" loading="lazy"></a>
+        <figcaption>5. Product detail (drill-through)</figcaption>
+      </figure>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">© 2026 Osama Mansoor · <a href="../index.html">Back to portfolio</a></div>
+</footer>
+
+</body>
+</html>
